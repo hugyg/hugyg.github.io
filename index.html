@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junyu Chen — Backend &amp; Infrastructure</title>
+<meta name="description" content="Junyu Chen — backend engineer working on DNS tooling, Linux internals and self-hosted infrastructure.">
+<style>
+  :root{
+    --bg:#0b0f14; --fg:#e6edf3; --dim:#8b949e; --line:#1f2630;
+    --accent:#5ad1a8; --accent2:#7aa2f7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg)}
+  body{
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  header h1{font-size:34px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+  header p.role{margin:0;color:var(--dim);font-size:17px}
+  .top{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;margin-top:18px;font-size:14px;color:var(--dim)}
+  .top a{color:var(--dim)}
+  hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+  section h2{
+    font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);margin:0 0 18px;
+  }
+  p{margin:0 0 16px}
+  .grid{display:grid;gap:14px}
+  .card{
+    border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#0e1319;
+    transition:border-color .15s ease,transform .15s ease;
+  }
+  .card:hover{border-color:#2b3644;transform:translateY(-1px)}
+  .card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--dim);font-size:15px}
+  .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{
+    font-size:12px;color:var(--accent);border:1px solid #1e3a31;background:#0d1a16;
+    padding:2px 9px;border-radius:999px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  ul.stack{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 28px}
+  ul.stack li{color:var(--dim);font-size:15px}
+  ul.stack li b{color:var(--fg);font-weight:600}
+  footer{margin-top:56px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#111820;padding:1px 6px;border-radius:6px;color:#c9d1d9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Junyu Chen</h1>
+    <p class="role">Backend engineer — DNS tooling, Linux internals, self-hosted infrastructure.</p>
+    <div class="top">
+      <a href="https://github.com/hugyg">github.com/hugyg</a>
+      <a href="mailto:chenjunyuc14@gmail.com">chenjunyuc14@gmail.com</a>
+      <span>China · UTC+8</span>
+    </div>
+  </header>
+
+  <hr>
+
+  <section>
+    <h2>What I build</h2>
+    <p>
+      Small, sharp tools that sit between an application and the network layer: zone-file generators,
+      record reconciliation against provider APIs, and the glue that keeps dynamic addresses pointing
+      somewhere sane. Most of it is written in Python and Go, deployed on plain Debian boxes, and
+      operated from a terminal.
+    </p>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>Selected work</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>dnsctl</h3>
+        <p>
+          Declarative DNS records for free and self-hosted providers. One YAML file in, idempotent
+          record reconciliation out, with provider-specific quirks (TTL floors, apex CNAME limits,
+          TXT chunking at 255 bytes) handled in one place.
+        </p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">asyncio</span><span class="tag">httpx</span><span class="tag">provider APIs</span></div>
+      </div>
+      <div class="card">
+        <h3>le-helper</h3>
+        <p>
+          ACME client wrapper for hosts behind dynamic addresses: DNS-01 challenge only, hook scripts
+          per provider, certificate reload signalled with <code>systemctl reload</code> instead of a
+          full restart so connections survive.
+        </p>
+        <div class="tags"><span class="tag">Go</span><span class="tag">ACME</span><span class="tag">systemd</span></div>
+      </div>
+      <div class="card">
+        <h3>traceplane</h3>
+        <p>
+          Packet capture summariser that turns a <code>tcpdump</code> pcap into an endpoint inventory:
+          DNS questions resolved, TLS SNI observed, HTTP hosts hit, and which process namespace drove
+          each flow.
+        </p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">pyshark</span><span class="tag">pcap</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>Stack</h2>
+    <ul class="stack">
+      <li><b>Languages</b> — Python, Go, TypeScript, bash</li>
+      <li><b>Systems</b> — Debian, systemd, nginx, systemd-resolved</li>
+      <li><b>Data</b> — PostgreSQL, Redis, SQLite</li>
+      <li><b>Ops</b> — Docker, Ansible, Prometheus, Grafana</li>
+      <li><b>Networking</b> — BIND, dnsmasq, WireGuard, tcpdump</li>
+      <li><b>Tooling</b> — Git, Vim, gh, jq</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Built with plain HTML. No trackers, no analytics.</span>
+    <span>© 2026 Junyu Chen</span>
+  </footer>
+</div>
+</body>
+</html>
